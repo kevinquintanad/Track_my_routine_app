@@ -1,0 +1,129 @@
+.home-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 20px 8px;
+}
+
+.week-ring {
+  position: relative;
+  width: 90px;
+  height: 90px;
+  flex-shrink: 0;
+}
+.week-ring svg {
+  position: absolute;
+  inset: 0;
+}
+.ring-label {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.ring-done {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--blue);
+  line-height: 1;
+}
+.ring-total {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--label3);
+  margin-top: 4px;
+}
+
+.progress-ring-bg {
+  fill: none;
+  stroke: var(--separator);
+  stroke-width: 7;
+}
+.progress-ring-fill {
+  fill: none;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.days-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  padding: 0 16px;
+  margin-top: 4px;
+}
+
+.day-card {
+  background: var(--bg2);
+  border-radius: var(--radius);
+  box-shadow: var(--card-shadow);
+  overflow: hidden;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  padding: 0;
+  -webkit-appearance: none;
+  animation: slideIn 0.3s ease both;
+}
+.day-card:nth-child(1) { animation-delay: 0.05s; }
+.day-card:nth-child(2) { animation-delay: 0.08s; }
+.day-card:nth-child(3) { animation-delay: 0.11s; }
+.day-card:nth-child(4) { animation-delay: 0.14s; }
+.day-card:nth-child(5) { animation-delay: 0.17s; }
+.day-card:nth-child(6) { animation-delay: 0.20s; }
+.day-card:active {
+  transform: scale(0.96);
+  box-shadow: var(--card-shadow-lg);
+}
+
+.day-card-header {
+  padding: 10px 12px 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--separator2);
+  background: var(--fill2);
+}
+.day-card.done .day-card-header {
+  border-bottom: none;
+}
+
+.day-number {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.done-badge {
+  width: 20px;
+  height: 20px;
+  background: rgba(255,255,255,0.25);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.day-card-body {
+  padding: 10px 12px 12px;
+}
+.day-card-meta {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 6px;
+}
+
+.tip-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 20px 16px 8px;
+  background: rgba(0,122,255,0.06);
+  border: 1px solid rgba(0,122,255,0.15);
+  border-radius: var(--radius);
+  padding: 14px;
+}
+.tip-icon { font-size: 22px; flex-shrink: 0; }

@@ -1,0 +1,140 @@
+.routine-card {
+  border-radius: var(--radius);
+  box-shadow: var(--card-shadow);
+  padding: 16px;
+  margin-bottom: 4px;
+}
+.routine-card.active {
+  background: var(--bg2);
+  border: 1.5px solid rgba(52,199,89,0.3);
+}
+.routine-card.archived {
+  background: var(--bg2);
+  opacity: 0.8;
+}
+
+.routine-card-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.routine-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+.meta-badge {
+  background: var(--fill);
+  border-radius: 100px;
+  padding: 4px 10px;
+  font-size: 12px;
+  color: var(--label2);
+  font-weight: 500;
+}
+
+.routine-days {
+  background: var(--fill2);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.day-summary-row {
+  border-bottom: 1px solid var(--separator2);
+}
+.day-summary-row:last-child { border-bottom: none; }
+
+.day-summary-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 12px 14px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  -webkit-appearance: none;
+}
+.day-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.day-summary-exercises {
+  padding: 4px 14px 12px 34px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  animation: slideIn 0.2s ease;
+}
+.ex-summary-row {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+}
+
+/* Edit view */
+.edit-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px 10px;
+  position: sticky;
+  top: 0;
+  background: var(--bg);
+  z-index: 10;
+  border-bottom: 1px solid var(--separator2);
+}
+
+.edit-exercise-card {
+  background: var(--bg2);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--card-shadow);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.edit-exercise-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.edit-field-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.edit-field-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.input-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--label3);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.day-edit-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--bg2);
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 14px;
+  cursor: pointer;
+  box-shadow: var(--card-shadow);
+  text-align: left;
+  width: 100%;
+  -webkit-appearance: none;
+  transition: transform 0.15s;
+}
+.day-edit-btn:active { transform: scale(0.98); }
