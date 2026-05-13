@@ -8,8 +8,8 @@ function genId() {
 
 export default function WorkoutPage({ initialDayId }) {
   const { activeRoutine, saveSession } = useApp()
-  const [selectedDayId, setSelectedDayId] = useState(initialDayId || null)
-  const [phase, setPhase] = useState(initialDayId ? 'active' : 'select') // 'select' | 'active' | 'done'
+  const [selectedDayId, setSelectedDayId] = useState(null)
+  const [phase, setPhase] = useState('select')
   const [logs, setLogs] = useState({})
   const [comment, setComment] = useState('')
   const [startTime] = useState(Date.now())
@@ -25,20 +25,22 @@ export default function WorkoutPage({ initialDayId }) {
     return () => clearInterval(timerRef.current)
   }, [phase])
 
+  // Auto-start if a day was pre-selected (e.g. tapped from Home)
   useEffect(() => {
-    if (initialDayId && phase === 'select') {
-      setSelectedDayId(initialDayId)
-      setPhase('active')
+    if (initialDayId && activeRoutine) {
+      startWorkout(initialDayId)
     }
-  }, [initialDayId])
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
 
   function startWorkout(dayId) {
-    setSelectedDayId(dayId)
     const day = activeRoutine.days.find(d => d.id === dayId)
+    if (!day) return
     const initial = {}
     day.exercises.forEach(ex => {
       initial[ex.id] = { completed: false, weight: '', notes: '', actualReps: '' }
     })
+    setSelectedDayId(dayId)
     setLogs(initial)
     setPhase('active')
   }
